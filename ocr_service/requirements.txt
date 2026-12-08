@@ -1,0 +1,5 @@
+# rag-ocr container. Installed by ocr_service/Dockerfile, after the CPU-only PyTorch.
+easyocr==1.7.2
+pymupdf==1.28.2
+fastapi==0.162.5
+uvicorn==0.54.0

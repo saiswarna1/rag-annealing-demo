@@ -1,0 +1,31 @@
+# Your settings for this machine. Never commit it.
+# To share settings, update .env.example (same keys, no real values) instead.
+.env
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend packages and build output (also in frontend/.gitignore)
+frontend/node_modules/
+frontend/dist/
+
+# Written by the app while it runs - rebuilt automatically from data/raw/
+data/.sync.lock
+data/knowledge.json
+data/extracted_text/
+data/chunks/
+data/ocr_cache/
+data/ocr_text/
+
+# Company documents stay on this machine only. The empty folder is kept (data/raw/.gitkeep)
+# because docker-compose.yml needs data/ to exist.
+data/raw/*
+!data/raw/.gitkeep
+
+# Evaluation runs, test questions and their report quote the documents
+evaluation/results/
+evaluation/questions.json
+evaluation/chunk_labels.json
+evaluation/REPORT.md

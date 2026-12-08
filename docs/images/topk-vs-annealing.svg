@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 335" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Real example: of the 30 candidate chunks, top-K sends #1 to #8, which include three copies (#4, #7, #8). Annealing skips the copies and sends #1, 2, 3, 5, 6, 9, 10 and 11.">
+  <rect width="960" height="335" rx="16" fill="#ffffff"/>
+  <text x="29" y="32" font-size="14.5" font-weight="600" fill="#1c2430">The 30 candidate chunks from ChromaDB, closest first (first 12 shown)</text>
+
+  <!-- candidates -->
+  <g stroke="#c9d1dc" stroke-width="1.5" fill="#f4f6f9">
+    <rect x="29" y="44" width="66" height="60" rx="8"/>
+    <rect x="105" y="44" width="66" height="60" rx="8"/>
+    <rect x="181" y="44" width="66" height="60" rx="8"/>
+    <rect x="257" y="44" width="66" height="60" rx="8" fill="#fdecea" stroke="#c8372d"/>
+    <rect x="333" y="44" width="66" height="60" rx="8"/>
+    <rect x="409" y="44" width="66" height="60" rx="8"/>
+    <rect x="485" y="44" width="66" height="60" rx="8" fill="#fdecea" stroke="#c8372d"/>
+    <rect x="561" y="44" width="66" height="60" rx="8" fill="#fdecea" stroke="#c8372d"/>
+    <rect x="637" y="44" width="66" height="60" rx="8"/>
+    <rect x="713" y="44" width="66" height="60" rx="8"/>
+    <rect x="789" y="44" width="66" height="60" rx="8"/>
+    <rect x="865" y="44" width="66" height="60" rx="8"/>
+  </g>
+  <g font-size="16" font-weight="600" fill="#1c2430" text-anchor="middle">
+    <text x="62" y="74">#1</text><text x="138" y="74">#2</text><text x="214" y="74">#3</text><text x="290" y="74">#4</text>
+    <text x="366" y="74">#5</text><text x="442" y="74">#6</text><text x="518" y="74">#7</text><text x="594" y="74">#8</text>
+    <text x="670" y="74">#9</text><text x="746" y="74">#10</text><text x="822" y="74">#11</text><text x="898" y="74">#12</text>
+  </g>
+  <g font-size="11" fill="#c8372d" text-anchor="middle">
+    <text x="290" y="93">copy of #3</text><text x="518" y="93">copy of #6</text><text x="594" y="93">copy of #5</text>
+  </g>
+
+  <!-- top-k -->
+  <text x="29" y="140" font-size="14.5" font-weight="700" fill="#2f6fdb">Top-K sends #1 to #8 to the LLM</text>
+  <text x="285" y="140" font-size="13" fill="#5b6576">3 of the 8 are copies, so 3 places are wasted</text>
+  <g fill="#2f6fdb">
+    <rect x="29" y="152" width="66" height="44" rx="8"/><rect x="105" y="152" width="66" height="44" rx="8"/>
+    <rect x="181" y="152" width="66" height="44" rx="8"/><rect x="257" y="152" width="66" height="44" rx="8" stroke="#c8372d" stroke-width="3"/>
+    <rect x="333" y="152" width="66" height="44" rx="8"/><rect x="409" y="152" width="66" height="44" rx="8"/>
+    <rect x="485" y="152" width="66" height="44" rx="8" stroke="#c8372d" stroke-width="3"/><rect x="561" y="152" width="66" height="44" rx="8" stroke="#c8372d" stroke-width="3"/>
+  </g>
+  <g font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">
+    <text x="62" y="179">#1</text><text x="138" y="179">#2</text><text x="214" y="179">#3</text><text x="290" y="179">#4</text>
+    <text x="366" y="179">#5</text><text x="442" y="179">#6</text><text x="518" y="179">#7</text><text x="594" y="179">#8</text>
+  </g>
+
+  <!-- annealing -->
+  <text x="29" y="236" font-size="14.5" font-weight="700" fill="#7c4dde">Annealing sends the best set of 8</text>
+  <text x="285" y="236" font-size="13" fill="#5b6576">it skips the 3 copies and takes the next best: #9, #10, #11</text>
+  <g fill="#7c4dde">
+    <rect x="29" y="248" width="66" height="44" rx="8"/><rect x="105" y="248" width="66" height="44" rx="8"/>
+    <rect x="181" y="248" width="66" height="44" rx="8"/><rect x="333" y="248" width="66" height="44" rx="8"/>
+    <rect x="409" y="248" width="66" height="44" rx="8"/><rect x="637" y="248" width="66" height="44" rx="8"/>
+    <rect x="713" y="248" width="66" height="44" rx="8"/><rect x="789" y="248" width="66" height="44" rx="8"/>
+  </g>
+  <g font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">
+    <text x="62" y="275">#1</text><text x="138" y="275">#2</text><text x="214" y="275">#3</text><text x="366" y="275">#5</text>
+    <text x="442" y="275">#6</text><text x="670" y="275">#9</text><text x="746" y="275">#10</text><text x="822" y="275">#11</text>
+  </g>
+  <text x="29" y="322" font-size="12.5" fill="#5b6576">Real result for the question "What is the warranty period for a [brand] air conditioner?" with TOP_K = 8.</text>
+</svg>

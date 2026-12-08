@@ -1,0 +1,11 @@
+# Installed globally (no venv):  pip install -r requirements.txt
+chromadb==1.5.9
+fastapi==0.162.5
+uvicorn[standard]==0.54.0
+python-dotenv==1.2.4
+ollama==0.6.5
+numpy==2.2.6
+pypdf==7.3.0
+python-docx==1.2.0
+httpx==0.29.0         # talks to the OCR container (also used by ollama)
+cryptography==51.0.1   # pypdf needs it for AES-locked PDFs

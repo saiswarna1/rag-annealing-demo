@@ -1,0 +1,11 @@
+# Keep images small and never bake secrets or data into them.
+.env
+.git
+**/__pycache__
+**/*.pyc
+.pytest_cache
+data
+chroma_db
+ocr_service
+frontend/node_modules
+tests

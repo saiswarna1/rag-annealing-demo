@@ -1,0 +1,130 @@
+# RAG-Optimisation - all app containers.
+#
+#   rag-frontend    the split-screen page: http://localhost:3000
+#   rag-backend     API + knowledge sync (port 8000)
+#   rag-chroma      vector database
+#   rag-ocr         OCR for scanned PDFs and images (EasyOCR on the CPU, code in ocr_service/)
+#
+#   Start everything:   docker compose up -d
+#   Stop everything:    docker compose down
+#   After editing .env: docker compose up -d    (restart does NOT re-read .env)
+#   Setup check:        docker compose exec backend python3 -m backend.check
+#   OCR log:            docker compose logs -f ocr
+#
+# Ollama is NOT a container: it runs on this machine with the models and the GPU,
+# and the backend reaches it as host.docker.internal.
+#
+# The OCR container is on the network "ocr", which has NO internet access:
+# only the backend can talk to it, and your documents never leave this machine.
+
+name: rag-optimisation
+
+services:
+  # ---------------------------------------------------------------
+  # ChromaDB vector database (only reachable inside Docker)
+  # ---------------------------------------------------------------
+  chroma:
+    image: chromadb/chroma:1.5.9
+    container_name: rag-chroma
+    volumes:
+      - chroma_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8000 && printf 'GET /api/v2/heartbeat HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q ' 200 ' <&3"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # ---------------------------------------------------------------
+  # FastAPI backend + knowledge sync (watches ./data/raw while running)
+  # ---------------------------------------------------------------
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: rag-backend
+    env_file: .env
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # Ollama on this machine
+    ports:
+      - "8000:8000"
+    volumes:
+      # Your documents + knowledge.json. Must already exist (it is part of the project),
+      # so Docker never creates it owned by root.
+      - type: bind
+        source: ./data
+        target: /app/data
+        bind:
+          create_host_path: false
+      # Same clock/time zone as this machine (logs and knowledge.json times).
+      - /etc/localtime:/etc/localtime:ro
+    networks:
+      - default   # Chroma, Ollama on this machine, and port 8000 for you
+      - ocr       # the OCR container
+    depends_on:
+      chroma:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 30s   # lets the sync finish the file step it is on
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health', timeout=10)"]
+      interval: 30s
+      timeout: 15s
+      start_period: 20s
+      retries: 3
+
+  # ---------------------------------------------------------------
+  # The split-screen page (http://localhost:3000). nginx serves the page and
+  # passes /api on to the backend, so the browser only talks to this port.
+  # ---------------------------------------------------------------
+  frontend:
+    build:
+      context: ./frontend
+    container_name: rag-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # ---------------------------------------------------------------
+  # OCR: EasyOCR on the CPU (code in ocr_service/). The backend sends it a
+  # scanned PDF or an image and gets the text of every page back. One file at
+  # a time. Its models are inside the image, so it needs no internet.
+  # ---------------------------------------------------------------
+  ocr:
+    build:
+      context: ./ocr_service
+    container_name: rag-ocr
+    environment:
+      OCR_LANGUAGES: ${OCR_LANGUAGES:-en}
+      OCR_DPI: ${OCR_DPI:-300}
+      OCR_THREADS: "8"            # CPU threads for OCR (this machine has 28)
+    volumes:
+      - /etc/localtime:/etc/localtime:ro   # same clock/time zone as this machine (log times)
+    init: true                    # stops promptly on docker compose down
+    # A normal page needs 1-2 GB while it is read. The cap protects everything
+    # else: if it is ever hit, only that OCR call fails.
+    mem_limit: 6g
+    memswap_limit: 6g
+    networks: [ocr]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+
+networks:
+  ocr:
+    internal: true   # no internet for the OCR container
+
+volumes:
+  chroma_data:

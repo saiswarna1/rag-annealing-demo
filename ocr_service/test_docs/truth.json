@@ -1,0 +1,9 @@
+{
+ "ocr_test_notice.png": [
+  "SERVICE NOTICE - OCR TEST DOCUMENT\nModel: XC-18ZTEST Split Air Conditioner\nFilter cleaning\nClean the air filter every 14 days. Wash it in lukewarm water\nbelow 40 degrees C and let it dry in the shade before refitting.\nError code E7\nE7 means the outdoor fan motor is blocked. Switch off the unit,\nremove leaves or debris around the outdoor unit and restart\nafter 10 minutes.\nService hotline: 1800-123-4567 (Monday to Saturday, 9 am to 6 pm)"
+ ],
+ "ocr_test_scan.pdf": [
+  "INSTALLATION CHECKLIST - OCR TEST PDF\nPage one: before installation\nKeep at least 30 cm of free space above the indoor unit.\nThe outdoor unit must stand on a level base, 10 cm above the ground.\nUse a dedicated 16 A socket with earthing for the air conditioner.",
+  "REMOTE CONTROL - OCR TEST PDF\nPage two: batteries and pairing\nThe remote control uses two AAA batteries.\nTo pair it again, press and hold the TIMER button for 7 seconds\nuntil the display shows the letters PR."
+ ]
+}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 185" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Adding a document: drop a file into data/raw, the text is read (or OCR'd for scans), cut into chunks, each chunk is embedded, and saved in ChromaDB.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0L10,5L0,10z" fill="#5b6576"/></marker>
+  </defs>
+  <rect width="960" height="185" rx="16" fill="#ffffff"/>
+  <g stroke="#c9d1dc" stroke-width="1.5" fill="#f4f6f9">
+    <rect x="20" y="24" width="160" height="96" rx="10"/>
+    <rect x="210" y="24" width="160" height="96" rx="10"/>
+    <rect x="400" y="24" width="160" height="96" rx="10"/>
+    <rect x="590" y="24" width="160" height="96" rx="10"/>
+    <rect x="780" y="24" width="160" height="96" rx="10"/>
+  </g>
+  <g stroke="#5b6576" stroke-width="1.8" marker-end="url(#a)">
+    <line x1="182" y1="72" x2="207" y2="72"/>
+    <line x1="372" y1="72" x2="397" y2="72"/>
+    <line x1="562" y1="72" x2="587" y2="72"/>
+    <line x1="752" y1="72" x2="777" y2="72"/>
+  </g>
+  <g text-anchor="middle" fill="#1c2430">
+    <g font-size="15" font-weight="600">
+      <text x="100" y="56">1. Drop a file</text>
+      <text x="290" y="56">2. Read the text</text>
+      <text x="480" y="56">3. Cut into chunks</text>
+      <text x="670" y="56">4. Embed</text>
+      <text x="860" y="56">5. Save</text>
+    </g>
+    <g font-size="12.5" fill="#5b6576">
+      <text x="100" y="80">into the</text>
+      <text x="100" y="98">data/raw folder</text>
+      <text x="290" y="80">PDF, Word, text</text>
+      <text x="290" y="98">(OCR for scans)</text>
+      <text x="480" y="80">up to 2,000 characters</text>
+      <text x="480" y="98">200 overlap</text>
+      <text x="670" y="80">each chunk becomes</text>
+      <text x="670" y="98">a list of numbers</text>
+      <text x="860" y="80">in ChromaDB, with</text>
+      <text x="860" y="98">file and page</text>
+    </g>
+  </g>
+  <text x="480" y="160" font-size="13" fill="#5b6576" text-anchor="middle">Automatic: the folder is checked every 30 seconds. Unchanged files are skipped; deleted files are removed.</text>
+</svg>

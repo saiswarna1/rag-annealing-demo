@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Architecture: the browser talks to the frontend, which passes /api calls to the backend. The backend reads files from data/raw, saves and searches chunks in ChromaDB, sends scanned pages to the OCR container, and uses Ollama on the host to embed text and write answers.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#5b6576"/></marker>
+  </defs>
+  <rect width="960" height="400" rx="16" fill="#ffffff"/>
+
+  <!-- Docker boundary -->
+  <rect x="220" y="24" width="545" height="346" rx="14" fill="#f8fafc" stroke="#9aa3b2" stroke-dasharray="6 5"/>
+  <text x="238" y="50" font-size="13" fill="#5b6576">Docker containers</text>
+  <text x="870" y="146" font-size="12" fill="#5b6576" text-anchor="middle">Outside Docker</text>
+
+  <!-- arrows -->
+  <g fill="none" stroke="#5b6576" stroke-width="1.8">
+    <line x1="182" y1="210" x2="243" y2="210" marker-start="url(#a)" marker-end="url(#a)"/>
+    <line x1="387" y1="210" x2="428" y2="210" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M550,173 V100 H618" marker-start="url(#a)" marker-end="url(#a)"/>
+    <path d="M560,247 V320 H618" marker-end="url(#a)"/>
+    <path d="M182,335 H455 V249" marker-end="url(#a)"/>
+    <line x1="592" y1="210" x2="798" y2="210" marker-start="url(#a)" marker-end="url(#a)"/>
+  </g>
+  <g font-size="12" fill="#5b6576">
+    <text x="212" y="200" text-anchor="middle">question</text>
+    <text x="407" y="200" text-anchor="middle">/api</text>
+    <text x="542" y="142" text-anchor="end">save + search</text>
+    <text x="552" y="292" text-anchor="end">scanned pages</text>
+    <text x="318" y="326" text-anchor="middle">checked every 30 s</text>
+    <text x="700" y="200" text-anchor="middle">embed + answer</text>
+  </g>
+
+  <!-- boxes -->
+  <g stroke="#c9d1dc" stroke-width="1.5" fill="#f4f6f9">
+    <rect x="30" y="175" width="150" height="70" rx="10"/>
+    <rect x="245" y="175" width="140" height="70" rx="10"/>
+    <rect x="620" y="70" width="125" height="60" rx="10"/>
+    <rect x="620" y="290" width="125" height="60" rx="10"/>
+    <rect x="800" y="155" width="140" height="110" rx="10" fill="#fff8e8" stroke="#e5c77a"/>
+    <rect x="30" y="305" width="150" height="60" rx="10"/>
+  </g>
+  <rect x="430" y="175" width="160" height="70" rx="10" fill="#1c2430"/>
+
+  <g text-anchor="middle" fill="#1c2430">
+    <text x="105" y="205" font-size="15" font-weight="600">Browser</text>
+    <text x="105" y="226" font-size="12.5" fill="#5b6576">localhost:3000</text>
+    <text x="315" y="205" font-size="15" font-weight="600">Frontend</text>
+    <text x="315" y="226" font-size="12.5" fill="#5b6576">nginx + React</text>
+    <text x="510" y="205" font-size="15" font-weight="600" fill="#ffffff">Backend</text>
+    <text x="510" y="226" font-size="12.5" fill="#c9d1dc">FastAPI, port 8000</text>
+    <text x="682" y="96" font-size="15" font-weight="600">ChromaDB</text>
+    <text x="682" y="116" font-size="12.5" fill="#5b6576">vector database</text>
+    <text x="682" y="316" font-size="15" font-weight="600">OCR</text>
+    <text x="682" y="336" font-size="12.5" fill="#5b6576">EasyOCR, offline</text>
+    <text x="870" y="184" font-size="15" font-weight="600">Ollama</text>
+    <text x="870" y="205" font-size="12" fill="#5b6576">on your computer</text>
+    <text x="870" y="230" font-size="12">qwen3-embedding:8b</text>
+    <text x="870" y="249" font-size="12">gpt-oss:20b</text>
+    <text x="105" y="331" font-size="15" font-weight="600">data/raw</text>
+    <text x="105" y="351" font-size="12.5" fill="#5b6576">your documents</text>
+  </g>
+</svg>
