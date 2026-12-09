@@ -1,0 +1,13 @@
+# Gives the backend container the NVIDIA GPU, so annealing can run on it.
+#
+# Switched on in .env with:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.gpu.yml
+# then: docker compose up -d
+#
+# Needs an NVIDIA GPU and the NVIDIA Container Toolkit. On a machine without them,
+# leave COMPOSE_FILE out of .env: the backend starts without a GPU and annealing
+# runs on the CPU (with ANNEAL_DEVICE=auto it notices this by itself).
+
+services:
+  backend:
+    gpus: all

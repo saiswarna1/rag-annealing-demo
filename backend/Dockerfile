@@ -12,6 +12,10 @@ WORKDIR /app
 # Packages first, so code changes don't re-install them on every build.
 COPY requirements.txt .
 RUN pip install -r requirements.txt
+# GPU annealing (CuPy). Only used when the container gets a GPU (docker-compose.gpu.yml);
+# without one the app runs annealing on the CPU.
+COPY requirements-gpu.txt .
+RUN pip install -r requirements-gpu.txt
 
 COPY backend ./backend
 

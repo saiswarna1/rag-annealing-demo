@@ -60,6 +60,8 @@ class Selection:
     sources: int                         # different files the chunks come from
     hits: Optional[int] = None           # annealing only: runs that ended at this energy
     reads: Optional[int] = None
+    device: Optional[str] = None         # annealing only: "gpu" or "cpu"
+    device_note: Optional[str] = None    # annealing only: why the GPU was not used (ANNEAL_DEVICE=auto)
 
 
 @dataclass(frozen=True)
@@ -113,6 +115,9 @@ class Comparison:
         if sel.reads is not None:
             body["found_by_runs"] = sel.hits
             body["runs"] = sel.reads
+        if sel.device is not None:
+            body["device"] = sel.device
+            body["device_note"] = sel.device_note
         return body
 
 
@@ -163,7 +168,8 @@ def compare(settings: Settings, question: str, *, seed: int = SEED) -> Compariso
     pair_sim = scoring.pair_similarity(x)
     r, s = scoring.objective_terms(x, q, similarity, pair_sim, settings.anneal_beta, settings.anneal_rescale)
     result = annealer.swap_anneal(r, s, k, beta=1.0, reads=settings.anneal_reads,
-                                  steps=settings.anneal_steps, seed=seed, initial=top)
+                                  steps=settings.anneal_steps, seed=seed, initial=top,
+                                  device=settings.anneal_device)
     anneal_ms = _ms(start)
 
     def selection(method: str, chosen: list[int], ms: float, **extra) -> Selection:
@@ -174,7 +180,8 @@ def compare(settings: Settings, question: str, *, seed: int = SEED) -> Compariso
         question=question,
         candidates=candidates,
         top_k=selection("top_k", top, top_ms),
-        annealing=selection("annealing", result.chosen, anneal_ms, hits=result.hits, reads=result.reads),
+        annealing=selection("annealing", result.chosen, anneal_ms, hits=result.hits, reads=result.reads,
+                            device=result.device, device_note=result.note),
         embed_ms=embed_ms,
         search_ms=search_ms,
         settings={
@@ -185,6 +192,7 @@ def compare(settings: Settings, question: str, *, seed: int = SEED) -> Compariso
             "anneal_reads": settings.anneal_reads,
             "anneal_steps": settings.anneal_steps,
             "anneal_rescale": settings.anneal_rescale,
+            "anneal_device": settings.anneal_device,
         },
         r=r,
         s=s,
@@ -206,7 +214,8 @@ def _candidate(hits: store.Hits, i: int, rank: int, similarity: float) -> Candid
 
 def _selection(method: str, chosen: list[int], ms: float, e: float, similarity: np.ndarray,
                pair_sim: np.ndarray, candidates: list[Candidate],
-               hits: Optional[int] = None, reads: Optional[int] = None) -> Selection:
+               hits: Optional[int] = None, reads: Optional[int] = None,
+               device: Optional[str] = None, device_note: Optional[str] = None) -> Selection:
     pairs = [float(pair_sim[a, b]) for a, b in itertools.combinations(chosen, 2)]
     duplicate_of: list[Optional[int]] = []
     for pos, i in enumerate(chosen):
@@ -225,6 +234,8 @@ def _selection(method: str, chosen: list[int], ms: float, e: float, similarity: 
         sources=len({candidates[i].source for i in chosen}),
         hits=hits,
         reads=reads,
+        device=device,
+        device_note=device_note,
     )
 
 

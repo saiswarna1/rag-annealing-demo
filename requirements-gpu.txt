@@ -1,0 +1,5 @@
+# Optional: annealing on an NVIDIA GPU (ANNEAL_DEVICE=auto). Without a GPU the app uses the CPU.
+# Installed globally (no venv):  pip install -r requirements-gpu.txt   (the backend image installs it too)
+cupy-cuda12x==14.2.0; platform_system == "Linux" and platform_machine == "x86_64"
+nvidia-cuda-nvrtc-cu12==12.9.86; platform_system == "Linux" and platform_machine == "x86_64"     # compiles the GPU code
+nvidia-cuda-runtime-cu12==12.9.79; platform_system == "Linux" and platform_machine == "x86_64"   # CUDA headers it needs

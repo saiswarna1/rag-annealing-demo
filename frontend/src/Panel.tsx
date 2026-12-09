@@ -111,6 +111,15 @@ export function Panel({ name, retrieval, panel, other, phase, end }: Props) {
                   </th>
                   <td>{selection.energy.toFixed(3)}</td>
                 </tr>
+                {selection.device !== undefined && (
+                  <tr>
+                    <th>Annealing ran on</th>
+                    <td title={selection.device_note ?? undefined}>
+                      {selection.device.toUpperCase()}
+                      {selection.device_note ? " (no usable GPU)" : ""}
+                    </td>
+                  </tr>
+                )}
                 {selection.runs !== undefined && (
                   <tr>
                     <th>Runs that found this set</th>
@@ -186,7 +195,11 @@ function Timings({ retrieval, name, panel, other, end }: { retrieval: Retrieval;
             <td>{formatMs(retrieval.timings_ms.search)}</td>
           </tr>
           <tr className="highlight">
-            <th>{name === "top_k" ? "Pick the top chunks" : "Pick chunks by annealing"}</th>
+            <th>
+              {name === "top_k"
+                ? "Pick the top chunks"
+                : `Pick chunks by annealing${retrieval.annealing.device ? ` (${retrieval.annealing.device.toUpperCase()})` : ""}`}
+            </th>
             <td>{formatMs(pick)}</td>
           </tr>
           <tr>

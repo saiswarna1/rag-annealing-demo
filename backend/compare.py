@@ -61,9 +61,15 @@ def report(result: retriever.Comparison) -> str:
     lines.append("")
     a = result.annealing
     lines += _panel(result, a, "RIGHT - quantum-inspired annealing",
-                    f", best set found by {a.hits} of {a.reads} runs")
+                    f", best set found by {a.hits} of {a.reads} runs, on the {device_text(a)}")
     lines += ["", "Energy: lower = better mix of on-topic and non-repeating chunks."]
     return "\n".join(lines)
+
+
+def device_text(selection: retriever.Selection) -> str:
+    """'GPU', 'CPU', or 'CPU (GPU not used: <why>)'."""
+    text = (selection.device or "cpu").upper()
+    return f"{text} (GPU not used: {selection.device_note})" if selection.device_note else text
 
 
 def exact_check(result: retriever.Comparison) -> str:

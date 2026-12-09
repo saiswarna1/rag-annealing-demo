@@ -55,6 +55,7 @@ class Settings:
     anneal_reads: int
     anneal_steps: int
     anneal_rescale: bool
+    anneal_device: str             # "auto": NVIDIA GPU if one works, else CPU | "cpu": always CPU
     # Knowledge sync
     sync_interval_sec: int
     # OCR (EasyOCR in its own container, rag-ocr)
@@ -107,6 +108,7 @@ def load_settings(values: Optional[Mapping[str, Optional[str]]] = None) -> Setti
         anneal_reads=v.whole("ANNEAL_READS", 20, minimum=1),
         anneal_steps=v.whole("ANNEAL_STEPS", 1000, minimum=1),
         anneal_rescale=v.flag("ANNEAL_RESCALE", True),
+        anneal_device=v.text("ANNEAL_DEVICE", "auto").lower(),
         sync_interval_sec=v.whole("SYNC_INTERVAL_SEC", 30, minimum=5),
         ocr_enabled=v.flag("OCR_ENABLED", False),
         ocr_url=v.text("OCR_URL", "http://ocr:8000").rstrip("/"),
@@ -122,6 +124,8 @@ def load_settings(values: Optional[Mapping[str, Optional[str]]] = None) -> Setti
         raise ConfigError(f"CHROMA_PORT must be at most 65535, got {settings.chroma_port}")
     if settings.llm_think not in ("", "low", "medium", "high", "true", "false"):
         raise ConfigError(f"LLM_THINK must be empty, low, medium, high, true or false, got {settings.llm_think!r}")
+    if settings.anneal_device not in ("auto", "cpu"):
+        raise ConfigError(f"ANNEAL_DEVICE must be auto or cpu, got {settings.anneal_device!r}")
     if settings.ocr_pdfs not in ("auto", "always"):
         raise ConfigError(f"OCR_PDFS must be auto or always, got {settings.ocr_pdfs!r}")
     if settings.chunk_overlap_chars >= settings.chunk_size_chars:

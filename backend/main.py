@@ -33,7 +33,7 @@ from pydantic import BaseModel, StringConstraints
 from backend import answering, health, ollama_client, store
 from backend.config import ConfigError, get_settings
 from backend.knowledge.sync import KnowledgeSync
-from backend.retrieval import retriever
+from backend.retrieval import gpu, retriever
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-5s [%(name)s] %(message)s")
 log = logging.getLogger("rag")
@@ -67,6 +67,12 @@ async def lifespan(app: FastAPI):
         (log.info if check.ok else log.error)("%-11s %s %s", check.name, "OK  " if check.ok else "FAIL", check.detail)
     if not report.ok:
         log.error("Starting anyway - /api/health will report the problem until it is fixed.")
+
+    if settings.anneal_device == "auto":   # start CUDA and compile now, not on the first question
+        usable, detail = await asyncio.to_thread(gpu.status)
+        log.info("Annealing runs on the %s", f"GPU: {detail}" if usable else f"CPU (no usable GPU: {detail})")
+    else:
+        log.info("Annealing runs on the CPU (ANNEAL_DEVICE=cpu)")
 
     sync = KnowledgeSync(settings)
     app.state.sync = sync

@@ -76,9 +76,9 @@ There are 5,852,925 ways to pick 8 chunks out of 30, too slow to check one by on
 3. **Keep** the swap if the score gets better. If it gets worse, keep it only sometimes: often at the start, almost never at the end.
 4. **Repeat** 1,000 times, in 20 separate runs. The best set wins.
 
-It takes about 20 ms. The random seed is fixed, so the same question always gives the same result.
+It takes about 8 ms on an NVIDIA GPU, or about 22 ms on the CPU (same result on both). The random seed is fixed, so the same question always gives the same result.
 
-**Why "quantum-inspired"?** Finding the best set out of millions is the kind of problem quantum annealing computers are built for. No quantum computer is used here: the same idea runs as *simulated annealing* on a normal CPU.
+**Why "quantum-inspired"?** Finding the best set out of millions is the kind of problem quantum annealing computers are built for. No quantum computer is used here: the same idea runs as *simulated annealing* on a normal GPU (or the CPU if there is no GPU).
 
 ---
 
@@ -111,6 +111,8 @@ The full illustrated explanation, with charts, is in [docs/index.html](docs/inde
   ollama pull qwen3-embedding:8b
   ```
   A GPU with about 16 GB of memory is recommended for `gpt-oss:20b`.
+- **Optional:** an NVIDIA GPU with the [NVIDIA Container Toolkit](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/) makes annealing about 3 times faster (same result).
+  Without one, delete the `COMPOSE_FILE=...` line from `.env` and annealing runs on the CPU.
 - Ollama must accept connections from Docker. On Linux, run `sudo systemctl edit ollama` and add:
   ```ini
   [Service]
@@ -157,6 +159,8 @@ Change these in `.env`, then run `docker compose up -d`.
 | `CANDIDATES_N` | 30 | How many chunks ChromaDB returns for both panels to pick from |
 | `ANNEAL_BETA` | 0.5 | How strongly annealing avoids repetition (0 = only skip copies) |
 | `ANNEAL_READS` / `ANNEAL_STEPS` | 20 / 1000 | Number of runs, and swaps per run |
+| `ANNEAL_DEVICE` | auto | `auto` = NVIDIA GPU if one works, otherwise the CPU. `cpu` = always the CPU |
+| `COMPOSE_FILE` | GPU on | Lets the backend container use the GPU. Delete this line on a machine without an NVIDIA GPU |
 | `CHUNK_SIZE_CHARS` / `CHUNK_OVERLAP_CHARS` | 2000 / 200 | Chunk size, and text shared between neighbouring chunks |
 | `LLM_MODEL` / `EMBED_MODEL` | gpt-oss:20b / qwen3-embedding:8b | The Ollama models |
 | `OCR_ENABLED` | true | Read scanned PDFs and pictures |
@@ -167,7 +171,7 @@ Change these in `.env`, then run `docker compose up -d`.
 
 ```
 backend/         FastAPI backend
-  retrieval/     top-K, annealing (annealer.py) and the set score (scoring.py)
+  retrieval/     top-K, annealing (annealer.py, GPU version in gpu.py) and the set score (scoring.py)
   knowledge/     watches data/raw, reads files, makes chunks
 frontend/        the split-screen web page (React + Vite)
 ocr_service/     the OCR container (EasyOCR)

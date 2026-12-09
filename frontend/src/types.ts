@@ -35,6 +35,8 @@ export interface Selection {
   chunks: Chunk[];
   found_by_runs?: number;
   runs?: number;
+  device?: "gpu" | "cpu"; // annealing only: where it ran
+  device_note?: string | null; // annealing only: why the GPU was not used
 }
 
 export interface Retrieval {
@@ -48,6 +50,7 @@ export interface Retrieval {
     anneal_reads: number;
     anneal_steps: number;
     anneal_rescale: boolean;
+    anneal_device?: "auto" | "cpu";
   };
   timings_ms: { embed: number; search: number };
   candidates: Candidate[];
