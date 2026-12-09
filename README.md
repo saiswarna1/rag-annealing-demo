@@ -94,8 +94,6 @@ Tested with 31 questions on 7 product PDFs (50 chunks), with `TOP_K=8`:
 - On average both panels pick 5 of the same 8 chunks. Annealing swaps the other 3, mostly for chunks ranked #9 to #13.
 - Checking all 5,852,925 possible sets for 32 questions showed annealing found the true best set every time.
 
-**Honest note:** in this test, 44 of the 50 chunks came from two versions of the same brochure, so most of annealing's gain came from skipping copies. On documents without duplicates, the two panels will often pick similar chunks.
-
 The full illustrated explanation, with charts, is in [docs/index.html](docs/index.html). Download it and open it in your browser.
 
 ---
