@@ -122,8 +122,8 @@ The full illustrated explanation, with charts, is in [docs/index.html](docs/inde
 ### Run
 
 ```bash
-git clone https://github.com/saiswarna1/rag-annealing-demo.git
-cd rag-annealing-demo
+git clone https://github.com/saiswarna1/rag-annealing.git
+cd rag-annealing
 cp .env.example .env          # your local settings (never commit this file)
 docker compose up -d --build  # the first build takes a while
 ```
